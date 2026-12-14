@@ -16,12 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - uses: SonarSource/sonarqube-scan-action@v5
+      - name: Análisis SAST con SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
+          SONAR_REGION: us
         with:
           args: >
+            -Dsonar.organization=securedevpty05
             -Dsonar.projectKey=securedevpty05_Practica-Aplicaciones-Seguras-2026-lab1
             -Dsonar.qualitygate.wait=true
