@@ -24,7 +24,8 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependencias
-        run: pip install --require-hashes --only-binary=:all: -r requirements.txt
+        run: |
+          pip install --require-hashes --only-binary=:all: -r requirements.txt
 
       - name: Ejecutar pruebas y generar cobertura
         run: |
