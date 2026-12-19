@@ -1,0 +1,44 @@
+name: Pipeline seguro
+
+on:
+  push:
+    branches: [pipeline-seguro]
+
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          pip install --require-hashes --only-binary=:all: -r requirements.txt
+
+      - name: Ejecutar pruebas y generar cobertura
+        run: |
+          python -m pytest --cov=app --cov-report=xml:coverage.xml -v
+
+      - name: Análisis SAST con SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_REGION: us
+        with:
+          args: >
+            -Dsonar.organization=securedevpty05
+            -Dsonar.projectKey=securedevpty05_Practica-Aplicaciones-Seguras-2026-lab1
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.qualitygate.wait=true
