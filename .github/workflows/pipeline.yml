@@ -54,12 +54,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    dependencias:
+  dependencias:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --require-hashes --only-binary=:all: -r requirements-audit.txt
-      - run: pip-audit -r requirements.txt
+      - name: Instalar pip-audit
+        run: |
+          pip install --require-hashes --only-binary=:all: -r requirements-audit.txt
+      - name: Auditar dependencias
+        run: |
+          pip-audit -r requirements.txt
