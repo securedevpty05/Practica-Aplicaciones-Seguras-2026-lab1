@@ -62,4 +62,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --require-hashes --only-binary=:all: -r requirements-audit.txt
-      - run: pip install --require-hashes --only-binary=:all: -r requirements-audit.txt
+      - run: pip-audit -r requirements.txt
