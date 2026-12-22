@@ -2,7 +2,7 @@ name: Pipeline seguro
 
 on:
   push:
-    branches: [pipeline-seguro]
+    branches: [main]
 
   pull_request:
 
